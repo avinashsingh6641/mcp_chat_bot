@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MCP ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<body>
+
+    <div class="container">
+
+        <h1>MCP ChatBot</h1>
+
+        <select id="provider_select"></select>
+
+        <input id="base_url" placeholder="Base URL">
+
+        <input id="api_key" placeholder="API Key">
+
+        <input id="model_name" placeholder="Model Name">
+
+        <textarea id="payload_template" rows="10">
+{
+  "model": "{{MODEL_NAME}}",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{{USER_MESSAGE}}"
+    }
+  ]
+}
+        </textarea>
+
+        <textarea id="message" placeholder="Enter message"></textarea>
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+        <div id="chat"></div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

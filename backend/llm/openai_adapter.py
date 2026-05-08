@@ -1,0 +1,3 @@
+# OpenAI adapter (placeholder)
+
+

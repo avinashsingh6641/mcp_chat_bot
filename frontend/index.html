@@ -12,6 +12,7 @@
 
         <h1>MCP ChatBot</h1>
 
+
         <select id="provider_select"></select>
 
         <input id="base_url" placeholder="Base URL">
@@ -20,9 +21,11 @@
 
         <input id="model_name" placeholder="Model Name">
 
-        <textarea id="payload_template" rows="10">
+        <textarea id="payload_template" rows="6">
 {
+
   "model": "{{MODEL_NAME}}",
+
   "messages": [
     {
       "role": "user",

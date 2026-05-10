@@ -14,40 +14,73 @@ body {
 
 /* PIXELATED ANIMATED BACKGROUND */
 
+/* Minimal constant peach falling background */
 body::before {
-
     content: "";
-
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100%;
-
-    background-image:
-        radial-gradient(#dcdcdc 1px, transparent 1px);
-
-    background-size: 25px 25px;
-
-    opacity: 0.4;
-
-    animation: movePixels 20s linear infinite;
-
     z-index: -1;
+    pointer-events: none;
+
+    /* stronger, more visible color */
+    opacity: 0.9;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 120, 130, 0.95) 0 7px, transparent 10px),
+        radial-gradient(circle at 30% 20%, rgba(255, 165, 120, 0.90) 0 7px, transparent 10px),
+        radial-gradient(circle at 60% 30%, rgba(255, 200, 150, 0.85) 0 7px, transparent 10px),
+        radial-gradient(circle at 80% 40%, rgba(255, 140, 180, 0.85) 0 7px, transparent 10px),
+        radial-gradient(circle at 20% 60%, rgba(255, 140, 150, 0.80) 0 7px, transparent 10px),
+        radial-gradient(circle at 70% 70%, rgba(255, 185, 130, 0.78) 0 7px, transparent 10px);
+
+    background-size: 280px 280px;
+    animation: peachFall 6s linear infinite;
 }
 
-@keyframes movePixels {
 
-    from {
-        transform: translateY(0px);
-    }
-
-    to {
-        transform: translateY(25px);
-    }
+@keyframes peachFall {
+    0% { transform: translateY(-260px); opacity: 0.15; }
+    15% { opacity: 0.55; }
+    100% { transform: translateY(260px); opacity: 0.05; }
 }
+
+/* Falling “AI bot” faces */
+body::after {
+    /* Animated “AI-bot” blobs made from gradients (more dynamic, no tile jump) */
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    opacity: 0.9;
+
+    background:
+        radial-gradient(circle at 10% 0%, rgba(0, 255, 135, 0.85) 0 16px, transparent 22px),
+        radial-gradient(circle at 25% -15%, rgba(0, 220, 110, 0.8) 0 14px, transparent 21px),
+        radial-gradient(circle at 40% -25%, rgba(0, 255, 180, 0.75) 0 18px, transparent 24px),
+        radial-gradient(circle at 60% -20%, rgba(0, 220, 110, 0.8) 0 15px, transparent 22px),
+        radial-gradient(circle at 75% -30%, rgba(0, 255, 135, 0.78) 0 17px, transparent 23px),
+        radial-gradient(circle at 90% -12%, rgba(0, 220, 110, 0.75) 0 14px, transparent 21px);
+
+    background-size: 100% 100%;
+    animation: botMatrixFall 4.5s linear infinite;
+    filter: saturate(1.2);
+}
+
+
+@keyframes botFall {
+    0% { transform: translateY(-280px); filter: blur(0px); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(360px); filter: blur(0.4px); opacity: 0.85; }
+}
+
+
+
+
 
 
 /* MAIN CONTAINER */

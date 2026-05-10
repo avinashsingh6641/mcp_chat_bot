@@ -76,6 +76,18 @@ def chat(req: ChatRequest):
         tool_request = json.loads(response)
 
         if "tool" in tool_request:
+            steps = []
+
+            steps.append({
+                "type": "thinking",
+                "content": "Analyzing request..."
+            })
+
+            steps.append({
+                "type": "tool_call",
+                "content":
+                    f"Calling {tool_request['tool']} tool..."
+            })
 
             tool_result = execute_tool(
 
@@ -84,15 +96,65 @@ def chat(req: ChatRequest):
                 tool_request["arguments"]
             )
             print(f"tool_result -- {tool_result}")
+            steps.append({
+                "type": "tool_result",
+                "content": str(tool_result)
+            })
 
-            return {
+            tool_result_message = {
+                    "role": "system",
+                    "content": f"""
+                        Tool '{tool_request["tool"]}' executed successfully.
 
-                "type": "tool",
-
-                "tool_call": tool_request,
-
-                "tool_result": tool_result
+                        Tool Result:
+                        {tool_result}
+                    """
             }
+
+            final_messages = messages + [
+
+                    {
+                        "role": "assistant",
+                        "content": response
+                    },
+
+                    tool_result_message
+            ]
+
+            final_response = send_chat_request(
+
+                req.base_url,
+
+                req.api_key,
+
+                req.model_name,
+
+                req.payload_template,
+
+                final_messages
+            )
+            steps.append({
+                "type": "final",
+                "content": final_response
+            })
+            return {
+                "type": "agent",
+                "steps": steps
+            }
+
+            # return {
+            #     "type": "chat",
+            #     "content": final_response
+            # }
+
+            # return {
+
+            #     "type": "tool",
+
+            #     "tool_call": tool_request,
+
+            #     "tool_result": tool_result
+            # }
 
     except:
         pass

@@ -305,3 +305,80 @@ code {
 
     font-size: 14px;
 }
+
+.thinking {
+
+    background: #f3f3f3;
+
+    border-left: 4px solid #999;
+
+    font-style: italic;
+
+    animation: pulse 1s infinite;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+}
+
+
+.tool-call {
+
+    background: #eef6ff;
+
+    border-left: 4px solid #4a90e2;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+}
+
+
+.tool-result {
+
+    background: #f0fff4;
+
+    border-left: 4px solid #27ae60;
+
+    font-family: monospace;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+}
+
+
+.final-response {
+
+    background: #ffffff;
+
+    border-left: 4px solid #222;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+}
+
+
+@keyframes pulse {
+
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}

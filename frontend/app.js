@@ -1,6 +1,13 @@
 let messages = [];
 let providers = {};
 
+function sleep(ms) {
+
+    return new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+}
+
 async function sendMessage() {
 
     const base_url =
@@ -48,25 +55,37 @@ async function sendMessage() {
     const data = await response.json();
 
     console.log("RESPONSE:", data);
-
+    // NORMAL CHAT
     if (data.type === "chat") {
 
-        messages.push({
-            role: "assistant",
-            content: data.content
-        });
+            messages.push({
+                role: "assistant",
+                content: data.content
+            });
 
+        }
+
+
+    // AGENT FLOW
+    else if (data.type === "agent") {
+
+        for (const step of data.steps) {
+
+            messages.push({
+
+                role: "assistant",
+
+                type: step.type,
+
+                content: step.content
+            });
+
+            renderChat();
+
+            // Fake streaming delay
+            await sleep(1200);
+        }
     }
-
-    else if (data.type === "tool") {
-
-        messages.push({
-            role: "assistant",
-            content: `Tool: ${data.tool_call.tool}\nResult: ${data.tool_result.result}`
-        });
-
-    }
-
     renderChat();
 
     // Add assistant response to history
@@ -138,18 +157,47 @@ function renderChat() {
 
     for (const msg of messages) {
 
-        const div = document.createElement("div");
+        const div =
+            document.createElement("div");
 
+
+        // Base class
         div.className = msg.role;
 
+
+        // Agent step styling
+        if (msg.type === "thinking") {
+
+            div.classList.add("thinking");
+        }
+
+        if (msg.type === "tool_call") {
+
+            div.classList.add("tool-call");
+        }
+
+        if (msg.type === "tool_result") {
+
+            div.classList.add("tool-result");
+        }
+
+        if (msg.type === "final") {
+
+            div.classList.add("final-response");
+        }
+
+
+        // Message HTML
         div.innerHTML =
             `<b>${msg.role}:</b><br>${marked.parse(msg.content)}`;
+
 
         chatDiv.appendChild(div);
     }
 
     // Auto scroll
-    chatDiv.scrollTop = chatDiv.scrollHeight;
+    chatDiv.scrollTop =
+        chatDiv.scrollHeight;
 }
 
 document
